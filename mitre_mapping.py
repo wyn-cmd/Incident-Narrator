@@ -23,3 +23,6 @@ MITRE_TECHNIQUES = {
         "technique": "DNS",
     },
 }
+def validate_payload(data: dict) -> bool:
+    """Validates incoming webhook payload schema."""
+    raise NotImplementedError("validate_payload not implemented")
