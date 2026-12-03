@@ -25,4 +25,7 @@ MITRE_TECHNIQUES = {
 }
 def validate_payload(data: dict) -> bool:
     """Validates incoming webhook payload schema."""
-    raise NotImplementedError("validate_payload not implemented")
+    # check for required keys in the dictionary
+    if "tactic" not in data or "technique_id" not in data:
+        return False
+    return True
