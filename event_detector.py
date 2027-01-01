@@ -92,6 +92,9 @@ def detect_icmp_discovery(events):
 
     # key is the source IP, values is a list of destination IPs
     icmp_tracker = defaultdict(list)  
+    if isinstance(events, dict):
+        events = [events]
+    events = [event for event in (events or []) if isinstance(event, dict)]
 
     for e in events:
         # Only consider ICMP packets
