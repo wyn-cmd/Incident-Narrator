@@ -89,6 +89,9 @@ def detect_udp_activity(events, threshold=5):
 
 def detect_icmp_discovery(events):
     # detect ICMP host discovery activity like ping sweeps
+    if events is None:
+        events = []
+    events = [event for event in events if isinstance(event, dict)]
 
     # key is the source IP, values is a list of destination IPs
     icmp_tracker = defaultdict(list)  
